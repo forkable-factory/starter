@@ -4,7 +4,7 @@
 
 Physical products should be developed the way software is. This is the template.
 
-<!-- DEMO_GIF_PLACEHOLDER — replaced after `vhs demo.tape` in launch prep -->
+![demo](./demo.gif)
 
 ---
 
