@@ -1,0 +1,59 @@
+# Forkable Factory – Bill of Materials
+# Product: <FILL IN: Product name>
+# Derived from: spec.md rev 0.1
+# Schema: bom-schema.yaml
+#
+# Rules:
+# 1. Every FR-XX "Must" in spec.md should map to at least one component here.
+# 2. Every component should trace back to a spec requirement (no orphans).
+# 3. compliance fields should match directive IDs in compliance.yaml.
+# 4. Run `agent-tasks/review-spec-bom.md` to check coverage automatically.
+
+product_id: "<FILL IN: e.g. MUG-001>"
+revision: "0.1"
+date: "<YYYY-MM-DD>"
+status: draft
+currency: "EUR"
+notes: >
+  Initial BOM draft. Costs are estimates — replace with real RFQ numbers
+  as they arrive. One placeholder assembly below; add more as needed.
+
+assemblies:
+
+  # ─────────────────────────────────────────────
+  # ASSEMBLY 1: <FILL IN>
+  # ─────────────────────────────────────────────
+  - id: "ASM-EXAMPLE"
+    name: "<FILL IN: Assembly name>"
+    description: "<FILL IN: What this assembly is>"
+    quantity: 1
+    components:
+
+      - id: "CMP-001"
+        name: "<FILL IN: Component name>"
+        description: "<FILL IN: One-line description>"
+        category: mechanical      # mechanical | electrical | electronic | packaging | consumable
+        quantity: 1
+        unit: "pcs"
+        material: "<FILL IN>"
+        specifications:
+          <key>: "<value>"
+        supplier:
+          name: "<FILL IN: Supplier name or 'TBD'>"
+          type: manufacturer       # manufacturer | distributor | contract_manufacturer
+          location: "<FILL IN: Country or region>"
+        unit_cost: 0.00
+        moq: 1
+        lead_time_days: 0
+        compliance:
+          - "<FILL IN: Directive ID from compliance.yaml, e.g. CR-05 (RoHS)>"
+        notes: "<FILL IN: Anything the next person needs to know>"
+
+      # Add more components here. Copy the block above.
+
+  # ─────────────────────────────────────────────
+  # TOTALS — fill in after all components listed
+  # ─────────────────────────────────────────────
+  # Agent tip: sum unit_cost * quantity across all assemblies and components
+  # at the scaffold's MOQ to get total COGS. Compare to spec.md Section 8
+  # target to check margin viability.

@@ -1,0 +1,233 @@
+# Forkable Factory – Compliance as Code
+# Product: <FILL IN: Product name>
+# Derived from: spec.md Section 6
+#
+# This file makes regulatory compliance structured, traceable, and agent-readable.
+# Each directive maps to: what it requires, which components it applies to,
+# what evidence is needed, and current status.
+#
+# HOW TO USE:
+# 1. Read each directive below.
+# 2. If it doesn't apply to your product, set `applies_to: []` and `status: not_applicable`.
+# 3. If it does apply, fill in: applies_to (component IDs from bom.yaml), evidence needed, status.
+# 4. Run `agent-tasks/run-compliance-check.md` to cross-check with compliance-nav against
+#    9,700+ CPSC recalls and catch known failure patterns.
+
+product_id: "<FILL IN: e.g. MUG-001>"
+revision: "0.1"
+date: "<YYYY-MM-DD>"
+status: draft
+target_market: "<FILL IN: EU | US | EU + US | Global>"
+
+# ─────────────────────────────────────────────
+# EU DIRECTIVES (12 core + 1 regulation) — delete the ones that don't apply
+# ─────────────────────────────────────────────
+# Source: compliance-navigator's structured rules. The applicability one-liner
+# under each directive tells you when it triggers.
+
+directives:
+
+  - id: "CR-01"
+    name: "CE Marking"
+    directive: "Regulation (EC) No 765/2008"
+    scope: "EU Declaration of Conformity — umbrella requirement"
+    mandatory: true
+    market: "EU"
+    applies_when: "Any product placed on the EU market that falls under one or more New Approach directives"
+    applies_to: ["all"]
+    components: []              # <FILL IN: or keep ["all"] for system-level>
+    requirements:
+      - "EU Declaration of Conformity (DoC) signed by manufacturer"
+      - "Technical file assembled and retained for 10 years"
+      - "CE mark affixed to product + packaging + documentation"
+    evidence_needed: []         # <FILL IN: list of documents, test reports, etc>
+    cost_estimate: "Included in per-directive costs below"
+    status: pending             # pending | in_progress | complete | not_applicable | blocked
+
+  - id: "CR-02"
+    name: "Low Voltage Directive (LVD)"
+    directive: "2014/35/EU"
+    scope: "Electrical equipment designed for use with voltage between 50–1000V AC or 75–1500V DC"
+    mandatory: true
+    market: "EU"
+    applies_when: "Any electrical product that operates on mains voltage OR whose internal voltages fall in the LVD range"
+    applies_to: []              # <FILL IN: component IDs or delete entirely if N/A>
+    components: []
+    requirements: []            # <FILL IN based on product>
+    evidence_needed: []
+    cost_estimate: "€1,500–3,000 for standard consumer electronic"
+    status: pending
+
+  - id: "CR-03"
+    name: "Electromagnetic Compatibility (EMC)"
+    directive: "2014/30/EU"
+    scope: "Emissions and immunity for electrical/electronic equipment"
+    mandatory: true
+    market: "EU"
+    applies_when: "Any electrical or electronic product capable of generating or being affected by electromagnetic disturbance"
+    applies_to: []
+    components: []
+    requirements: []
+    evidence_needed: []
+    cost_estimate: "€2,000–4,000"
+    status: pending
+
+  - id: "CR-04"
+    name: "Radio Equipment Directive (RED)"
+    directive: "2014/53/EU"
+    scope: "Radio equipment — Bluetooth, Wi-Fi, any RF"
+    mandatory: true
+    market: "EU"
+    applies_when: "Product contains any intentional radiator (BLE, Wi-Fi, LoRa, Zigbee, cellular, etc.)"
+    applies_to: []
+    components: []
+    requirements: []
+    evidence_needed: []
+    cost_estimate: "€3,000–7,000 — delete this directive entirely if no radio"
+    status: pending
+
+  - id: "CR-05"
+    name: "RoHS (Restriction of Hazardous Substances)"
+    directive: "2011/65/EU + amendments"
+    scope: "Restricts 10 hazardous substances in electrical/electronic equipment"
+    mandatory: true
+    market: "EU"
+    applies_when: "Any product categorised as electrical or electronic equipment (EEE)"
+    applies_to: []
+    components: []
+    requirements:
+      - "Compliance declarations from every component supplier"
+      - "DoC references RoHS"
+    evidence_needed: []
+    cost_estimate: "€0 incremental if suppliers self-declare"
+    status: pending
+
+  - id: "CR-06"
+    name: "REACH"
+    directive: "Regulation (EC) No 1907/2006"
+    scope: "Registration, evaluation, authorisation of chemicals + SVHC notification"
+    mandatory: true
+    market: "EU"
+    applies_when: "Any article placed on the EU market — if an article contains Substances of Very High Concern (SVHCs) above 0.1% w/w, disclosure is required"
+    applies_to: ["all"]
+    components: []
+    requirements:
+      - "SCIP database notification for articles with SVHC > 0.1%"
+      - "Information to recipients on request"
+    evidence_needed: []
+    cost_estimate: "€0–500 depending on complexity"
+    status: pending
+
+  - id: "CR-07"
+    name: "WEEE (Waste Electrical and Electronic Equipment)"
+    directive: "2012/19/EU"
+    scope: "End-of-life recycling for EEE"
+    mandatory: true
+    market: "EU"
+    applies_when: "Any product categorised as electrical or electronic equipment (EEE)"
+    applies_to: []
+    components: []
+    requirements:
+      - "Crossed-out wheelie-bin symbol on product"
+      - "Register with national WEEE scheme in each EU market sold"
+    evidence_needed: []
+    cost_estimate: "€500–2,000 one-time registration per market"
+    status: pending
+
+  - id: "CR-08"
+    name: "Machinery Directive"
+    directive: "2006/42/EC (soon 2023/1230)"
+    scope: "Machinery with moving parts driven by power"
+    mandatory: true
+    market: "EU"
+    applies_when: "Product has powered moving parts (motors, actuators, fans driven by motors, etc.)"
+    applies_to: []
+    components: []
+    requirements: []
+    evidence_needed: []
+    cost_estimate: "€2,000–5,000 — delete if no powered moving parts"
+    status: pending
+
+  - id: "CR-09"
+    name: "General Product Safety Regulation (GPSR)"
+    directive: "Regulation (EU) 2023/988"
+    scope: "Umbrella safety obligation for all consumer products"
+    mandatory: true
+    market: "EU"
+    applies_when: "Any consumer product placed on the EU market (umbrella — always applies)"
+    applies_to: ["all"]
+    components: []
+    requirements:
+      - "Risk assessment documented"
+      - "Traceability labelling"
+      - "Post-market surveillance plan"
+    evidence_needed: []
+    cost_estimate: "€500–1,500 for documentation"
+    status: pending
+
+  - id: "CR-10"
+    name: "Toy Safety Directive"
+    directive: "2009/48/EC"
+    scope: "Products designed or clearly intended for children under 14"
+    mandatory: true
+    market: "EU"
+    applies_when: "Product is designed, intended, or primarily marketed for children under 14"
+    applies_to: []
+    components: []
+    requirements: []
+    evidence_needed: []
+    cost_estimate: "€2,000–5,000 — delete if adult-only"
+    status: pending
+
+  - id: "CR-11"
+    name: "Food Contact Materials Regulation"
+    directive: "(EC) No 1935/2004 + 10/2011"
+    scope: "Any material in contact with food or drink"
+    mandatory: true
+    market: "EU"
+    applies_when: "Product or any part touches food or drink in normal use (cups, containers, utensils, mug interiors, etc.)"
+    applies_to: []
+    components: []
+    requirements:
+      - "Migration testing per 10/2011 for plastics, relevant regulation for ceramic/metal"
+      - "Declaration of Compliance from supplier"
+    evidence_needed: []
+    cost_estimate: "€800–1,500 per food-contact material"
+    status: pending
+
+  - id: "CR-12"
+    name: "Packaging and Packaging Waste Regulation"
+    directive: "Regulation (EU) 2025/40"
+    scope: "All packaging placed on EU market"
+    mandatory: true
+    market: "EU"
+    applies_when: "Product has sales packaging, grouped packaging, or transport packaging (umbrella — always applies)"
+    applies_to: ["all"]
+    components: []
+    requirements:
+      - "Material composition labelling"
+      - "Recyclability design requirements"
+      - "Register with national packaging scheme"
+    evidence_needed: []
+    cost_estimate: "€200–1,000 one-time registration per market"
+    status: pending
+
+  - id: "CR-13"
+    name: "Battery Regulation"
+    directive: "Regulation (EU) 2023/1542"
+    scope: "Any product containing a battery"
+    mandatory: true
+    market: "EU"
+    applies_when: "Product contains ANY battery — primary, rechargeable, button cell, portable, industrial"
+    applies_to: []
+    components: []
+    requirements: []
+    evidence_needed: []
+    cost_estimate: "€1,000–3,000 — delete if no battery"
+    status: pending
+
+# ─────────────────────────────────────────────
+# TOTAL ESTIMATED COST
+# ─────────────────────────────────────────────
+# Agent tip: sum cost_estimate ranges for directives where status != not_applicable
+# to get expected compliance spend for market entry.

@@ -1,0 +1,255 @@
+# Forkable Factory – Stage-Gate as a State Machine
+# Product: <FILL IN: Product name>
+#
+# Traditional stage-gate, but structured so an agent can:
+# 1. Read this file + the repo artifacts
+# 2. Evaluate which gate criteria are met
+# 3. Report what's blocking the next stage
+# 4. Suggest actions to unblock
+#
+# Each gate is a set of verifiable conditions. Most reference files already
+# exist in the repo (spec.md, bom.yaml, compliance.yaml).
+# An agent doesn't need to understand ceramics or silicon — it needs to check
+# whether the right files exist, have the right fields, and are in the right state.
+#
+# Run: `agent-tasks/check-gate-status.md` to evaluate current stage.
+
+product_id: "<FILL IN>"
+revision: "0.1"
+date: "<YYYY-MM-DD>"
+
+# ─────────────────────────────────────────────
+# CURRENT STATE
+# ─────────────────────────────────────────────
+current_stage: "concept"
+current_gate_status: "in_progress"
+
+# An agent evaluating this file should:
+# 1. Read current_stage
+# 2. Check all gate criteria for that stage
+# 3. Report pass/fail for each criterion
+# 4. If all pass → recommend advancing to next stage
+
+# ─────────────────────────────────────────────
+# STAGES
+# ─────────────────────────────────────────────
+stages:
+
+  # ── STAGE 0: CONCEPT ──────────────────────
+  - id: "S0"
+    name: "Concept"
+    description: "Define the product, validate the idea is worth building in detail"
+    status: in_progress
+
+    activities:
+      - "Write product specification"
+      - "Draft bill of materials with cost targets"
+      - "Identify regulatory requirements"
+      - "Estimate unit economics"
+      - "Define target user and market"
+
+    artifacts:
+      - file: "spec.md"
+        description: "Structured product specification"
+        status: in_progress
+      - file: "bom.yaml"
+        description: "Bill of materials with costs and suppliers"
+        status: in_progress
+      - file: "compliance.yaml"
+        description: "Regulatory requirements mapped to components"
+        status: in_progress
+
+    gate:
+      name: "Gate 0 → 1: Concept Approval"
+      description: "Is this product worth designing in detail?"
+      criteria:
+        - id: "G0-01"
+          name: "Spec exists and is complete"
+          check: "spec.md exists with all sections populated (no <FILL IN> placeholders)"
+          type: file_check
+          file: "spec.md"
+          status: pending
+
+        - id: "G0-02"
+          name: "BOM exists with cost estimate"
+          check: "bom.yaml exists, validates against bom-schema.yaml, has total COGS calculable"
+          type: file_check
+          file: "bom.yaml"
+          status: pending
+
+        - id: "G0-03"
+          name: "COGS within target"
+          check: "Total BOM cost ≤ target from spec.md Section 8"
+          type: value_check
+          file: "bom.yaml"
+          status: pending
+
+        - id: "G0-04"
+          name: "Gross margin viable"
+          check: "Gross margin ≥ target from spec.md Section 8"
+          type: value_check
+          file: "spec.md"
+          status: pending
+
+        - id: "G0-05"
+          name: "Regulatory path identified"
+          check: "compliance.yaml exists, applicable directives identified, inapplicable ones marked not_applicable"
+          type: file_check
+          file: "compliance.yaml"
+          status: pending
+
+        - id: "G0-06"
+          name: "Compliance cost estimated"
+          check: "Sum of cost_estimate across applicable directives is documented"
+          type: value_check
+          file: "compliance.yaml"
+          status: pending
+
+        - id: "G0-07"
+          name: "No regulatory showstoppers"
+          check: "No directive has status: blocked"
+          type: field_check
+          file: "compliance.yaml"
+          condition: "no directive.status == 'blocked'"
+          status: pending
+
+        - id: "G0-08"
+          name: "Target market defined"
+          check: "spec.md Section 1.3 specifies primary market"
+          type: field_check
+          file: "spec.md"
+          status: pending
+
+  # ── STAGE 1: DEVELOPMENT ──────────────────
+  - id: "S1"
+    name: "Development"
+    description: "Detailed design. CAD, schematic, prototype, supplier RFQs."
+    status: not_started
+
+    activities:
+      - "Mechanical CAD / industrial design"
+      - "Electrical schematic + PCB layout (if electronic)"
+      - "Firmware or control logic (if applicable)"
+      - "Functional prototype"
+      - "RFQs sent to suppliers"
+
+    artifacts:
+      - file: "design/"
+        description: "CAD files, schematics, firmware source"
+        status: not_started
+      - file: "prototypes/"
+        description: "Photos, test logs, measurements of functional prototype"
+        status: not_started
+
+    gate:
+      name: "Gate 1 → 2: Design Freeze"
+      description: "Is the design ready to build pilot units?"
+      criteria:
+        - id: "G1-01"
+          name: "Functional prototype exists and works"
+          check: "At least one prototype meets all Must-priority functional requirements"
+          type: manual_check
+          status: pending
+
+        - id: "G1-02"
+          name: "Supplier quotes for ≥80% of BOM value"
+          check: "bom.yaml unit_cost fields are from actual RFQ, not estimate, for ≥80% of total cost"
+          type: field_check
+          file: "bom.yaml"
+          status: pending
+
+        - id: "G1-03"
+          name: "BOM review passed"
+          check: "agent-tasks/review-spec-bom.md has been run and no BLOCKER findings remain"
+          type: manual_check
+          status: pending
+
+        - id: "G1-04"
+          name: "Compliance test plan exists"
+          check: "For each mandatory directive, evidence_needed is listed and test lab identified"
+          type: field_check
+          file: "compliance.yaml"
+          status: pending
+
+  # ── STAGE 2: PILOT ────────────────────────
+  - id: "S2"
+    name: "Pilot"
+    description: "Small-batch production to validate tooling, process, and supplier relationships."
+    status: not_started
+
+    activities:
+      - "Tooling kickoff with supplier"
+      - "First-article inspection (FAI) on tooled parts"
+      - "Pilot build (10–100 units)"
+      - "Compliance pre-testing"
+
+    gate:
+      name: "Gate 2 → 3: Production Approval"
+      description: "Is this ready for MOQ-scale manufacturing?"
+      criteria:
+        - id: "G2-01"
+          name: "First-article inspection passed"
+          check: "FAI report signed off by quality"
+          type: manual_check
+          status: pending
+        - id: "G2-02"
+          name: "Pilot units meet spec"
+          check: "Test results show all Must requirements met on pilot units"
+          type: manual_check
+          status: pending
+        - id: "G2-03"
+          name: "Compliance testing passed (or pre-test clean)"
+          check: "All mandatory directive tests passed or pre-test shows no failures"
+          type: field_check
+          file: "compliance.yaml"
+          status: pending
+
+  # ── STAGE 3: PRODUCTION ───────────────────
+  - id: "S3"
+    name: "Production"
+    description: "MOQ-scale manufacturing. First full production run."
+    status: not_started
+
+    activities:
+      - "PO placed at MOQ volume"
+      - "Production run"
+      - "Final compliance testing + DoC signed"
+      - "CE mark affixed"
+
+    gate:
+      name: "Gate 3 → 4: Ship"
+      description: "Can we sell these?"
+      criteria:
+        - id: "G3-01"
+          name: "DoC signed"
+          check: "EU Declaration of Conformity exists and is signed"
+          type: manual_check
+          status: pending
+        - id: "G3-02"
+          name: "Technical file complete"
+          check: "All evidence in compliance.yaml evidence_needed is filed"
+          type: field_check
+          file: "compliance.yaml"
+          status: pending
+
+  # ── STAGE 4: SHIP ─────────────────────────
+  - id: "S4"
+    name: "Ship"
+    description: "Product is in market. Monitor defects, returns, reviews."
+    status: not_started
+
+    gate:
+      name: "Gate 4 → 5: End of Life"
+      description: "When is this product retired?"
+      criteria:
+        - id: "G4-01"
+          name: "EOL trigger defined"
+          check: "Clear criteria for when to discontinue (volume drop, component obsolescence, etc.)"
+          type: manual_check
+          status: pending
+
+  # ── STAGE 5: END OF LIFE ──────────────────
+  - id: "S5"
+    name: "End of Life"
+    description: "Product discontinued. WEEE takeback, spare parts policy, archive the repo."
+    status: not_started
