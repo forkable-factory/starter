@@ -7,7 +7,7 @@
 
 ## What this repo is
 
-This is a **forkable hardware product workspace** — a scaffold generated from the [Forkable Factory Starter Kit](https://github.com/forkable-factory/starter). The thesis: *physical products should be developed the way software is.* That means the spec, the BOM, the compliance matrix, and the stage-gate workflow all live as structured files you can read, reason over, and act inside of.
+This is a **forkable hardware product workspace** — a scaffold generated from the [Forkable Factory Starter Kit](https://github.com/sinkrest/forkable-factory-starter). The thesis: *physical products should be developed the way software is.* That means the spec, the BOM, the compliance matrix, and the stage-gate workflow all live as structured files you can read, reason over, and act inside of.
 
 Your job, as the agent working inside this repo, is to help a human move this product from concept to shipped units. You do that by reading the structured files, running the agent tasks defined in `agent-tasks/`, and keeping the files consistent with each other.
 
@@ -62,9 +62,9 @@ When in doubt, run `agent-tasks/check-gate-status.md` — it tells you where you
 
 ## Starter-kit provenance
 
-This repo was generated from [github.com/forkable-factory/starter](https://github.com/forkable-factory/starter). If you (agent or human) notice a pattern that would be useful for every future fork, open a pull request against the starter. The goal is a template that gets sharper with every real product built from it.
+This repo was generated from [github.com/sinkrest/forkable-factory-starter](https://github.com/sinkrest/forkable-factory-starter). If you (agent or human) notice a pattern that would be useful for every future fork, open a pull request against the starter. The goal is a template that gets sharper with every real product built from it.
 
-A reference implementation — a USB-C heated mug developed entirely in this format — lives at [github.com/forkable-factory/reference-impl](https://github.com/forkable-factory/reference-impl). When in doubt about how a file should look when it's "done," compare to the reference.
+A reference implementation — a USB-C heated mug developed entirely in this format — lives at [github.com/sinkrest/reference-impl](https://github.com/sinkrest/reference-impl). When in doubt about how a file should look when it's "done," compare to the reference.
 
 ---
 

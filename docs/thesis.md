@@ -12,7 +12,7 @@ In hardware, none of this is true. The spec is in Word. The BOM is in Excel. Com
 
 **2. Distributed manufacturing APIs.** Supply chains are becoming curl requests — slowly. Shapeways lets you upload an STL and get a price in JSON. PCBWay lets you parameter-quote a board synchronously. JLCPCB gives you PCBs, 3D prints, and a component catalog over four APIs. Xometry and Protolabs are further behind, but the direction is clear.
 
-**3. Compliance as code.** Regulations are increasingly authored in ways that can be structured. The EU's directive corpus is freely available. The FDA publishes 510(k) submissions. CE marking, RoHS, REACH — all of these can be encoded as YAML rules with applicability predicates and evidence requirements. The [Compliance Navigator](https://github.com/forkable-factory/compliance-navigator) project turns this from theory into a CLI: `compliance-nav check --file product.yaml`.
+**3. Compliance as code.** Regulations are increasingly authored in ways that can be structured. The EU's directive corpus is freely available. The FDA publishes 510(k) submissions. CE marking, RoHS, REACH — all of these can be encoded as YAML rules with applicability predicates and evidence requirements. The [Compliance Navigator](https://github.com/sinkrest/compliance-navigator) project turns this from theory into a CLI: `compliance-nav check --file product.yaml`.
 
 ## When they land in the same place
 

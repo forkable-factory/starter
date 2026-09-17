@@ -4,7 +4,7 @@
 
 ## 1. Use this template
 
-On the repo page at [github.com/forkable-factory/starter](https://github.com/forkable-factory/starter), click the green **Use this template** button. Pick a name for your product repo (e.g. `smart-doorbell`, `desk-lamp-v2`). GitHub creates a clean copy under your account.
+On the repo page at [github.com/sinkrest/forkable-factory-starter](https://github.com/sinkrest/forkable-factory-starter), click the green **Use this template** button. Pick a name for your product repo (e.g. `smart-doorbell`, `desk-lamp-v2`). GitHub creates a clean copy under your account.
 
 ## 2. Clone your new repo
 
@@ -84,4 +84,4 @@ When you ship something — even just a prototype — open an issue on the start
 
 ---
 
-If you hit a rough edge, that's a template bug. Open an issue at [forkable-factory/starter](https://github.com/forkable-factory/starter/issues).
+If you hit a rough edge, that's a template bug. Open an issue at [sinkrest/forkable-factory-starter](https://github.com/sinkrest/forkable-factory-starter/issues).

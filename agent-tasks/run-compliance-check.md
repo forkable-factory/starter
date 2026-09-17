@@ -22,7 +22,7 @@ pip install compliance-nav
 If the PyPI package is unavailable or fails, fall back to:
 
 ```bash
-git clone https://github.com/forkable-factory/compliance-navigator.git
+git clone https://github.com/sinkrest/compliance-navigator.git
 cd compliance-navigator && pip install -e . && cd -
 ```
 

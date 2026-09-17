@@ -4,7 +4,7 @@ Real products built from this template.
 
 ## Reference implementation
 
-**[forkable-factory/reference-impl](https://github.com/forkable-factory/reference-impl)** — **HeatMug USB-C**
+**[sinkrest/reference-impl](https://github.com/sinkrest/reference-impl)** — **HeatMug USB-C**
 
 A USB-C powered heated mug. The original proof that the format works end-to-end.
 
@@ -33,4 +33,4 @@ One-line description.
 
 ---
 
-Built something? Open an issue titled `Fork: <your product>` at [forkable-factory/starter](https://github.com/forkable-factory/starter/issues/new?title=Fork%3A+) and we'll add it here.
+Built something? Open an issue titled `Fork: <your product>` at [sinkrest/forkable-factory-starter](https://github.com/sinkrest/forkable-factory-starter/issues/new?title=Fork%3A+) and we'll add it here.

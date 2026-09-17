@@ -60,8 +60,8 @@ cd YOUR-PRODUCT
 
 ## Proof this works
 
-- **Reference implementation:** [github.com/forkable-factory/reference-impl](https://github.com/forkable-factory/reference-impl) — a USB-C heated mug developed entirely as structured files. 26 components, 9 EU directives, 6 stage-gates, agent-generated BOM that matched the human BOM at 96%.
-- **Compliance engine:** [github.com/forkable-factory/compliance-navigator](https://github.com/forkable-factory/compliance-navigator) — open-source regulatory guidance over 12 EU directives and 9,700+ CPSC recalls. `pip install compliance-nav`.
+- **Reference implementation:** [github.com/sinkrest/reference-impl](https://github.com/sinkrest/reference-impl) — a USB-C heated mug developed entirely as structured files. 26 components, 9 EU directives, 6 stage-gates, agent-generated BOM that matched the human BOM at 96%.
+- **Compliance engine:** [github.com/sinkrest/compliance-navigator](https://github.com/sinkrest/compliance-navigator) — open-source regulatory guidance over 12 EU directives and 9,700+ CPSC recalls. `pip install compliance-nav`.
 - **API leaderboard:** [romanmartins.com/manufacturing-apis](https://romanmartins.com/manufacturing-apis) — weekly scores for seven manufacturing APIs. [RSS](https://romanmartins.com/api-probe-rss.xml).
 
 ## The thesis
